@@ -1,0 +1,31 @@
+name: taquilla10
+services:
+  visitante:
+    image: busybox:1.37
+    command: ["sleep","86400"]
+    networks: [exterior]
+  empleado:
+    image: busybox:1.37
+    command: ["sleep","86400"]
+    networks: [lan]
+  portal:
+    image: nginx:alpine
+    depends_on: [cartelera]
+    ports: ["127.0.0.1:18080:80"]
+    volumes: ["./portal.conf:/etc/nginx/conf.d/default.conf:ro"]
+    networks: [exterior,dmz]
+  cartelera:
+    image: busybox:1.37
+    command: ["sh","-c","mkdir -p /www && echo 'SALA 3 | ORBITA | 21:00' > /www/index.html && httpd -f -p 80 -h /www"]
+    networks: [dmz]
+  caja:
+    image: busybox:1.37
+    command: ["sh","-c","mkdir -p /www && echo 'CAJA INTERNA | 47 entradas' > /www/index.html && httpd -f -p 80 -h /www"]
+    networks: [lan,exterior]
+networks:
+  exterior: {}
+  dmz:
+    internal: true
+  lan:
+    internal: true
+
