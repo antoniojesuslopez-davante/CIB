@@ -1,0 +1,72 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Cine Órbita · Clase de 180 minutos</title>
+<style>body{background:#edf3f7;color:#132f45;font:19px/1.5 Segoe UI,Arial;margin:auto;max-width:1100px;padding:3%}section,header{background:white;border-radius:16px;padding:2% 4%;margin-bottom:20px}header{background:#132f45;color:white}h1,h2{line-height:1.15}summary{cursor:pointer;color:#006554;font-weight:bold;padding:10px}details{border-top:1px solid #ccdbe2}svg{width:100%;height:auto}pre{background:#112e43;color:white;padding:15px;overflow:auto}td,th{padding:9px;text-align:left;border-bottom:1px solid #ccdbe2}table{width:100%;font-size:95%}strong{color:#006554}code{font-weight:bold} @media print{body{font-size:12pt}section,pre,tr{break-inside:avoid}pre{white-space:pre-wrap;color:black}}</style>
+<header>2.º DAM　 /　 CIBERSEGURIDAD　 /　 180 MIN<h1>¿Quién ha visto las ventas del cine?</h1>Un visitante dice que sabe cuántas entradas se han vendido. La dirección quiere proteger esa cifra y mantener la web abierta.</header>
+<section><h2>0–35 min · La pregunta de partida</h2>
+<p>Imagina que llamas al cine y preguntas a qué hora empieza la película. Recepción consulta la cartelera y te dice «A las nueve». Si preguntas por las ventas, recepción se niega a responder. ¿Basta eso para asegurar que la cifra es privada?</p>
+<p><strong>0–10 min.</strong> Votad y guardad las respuestas. ¿Qué debería poder hacer un cliente? ¿Y una persona que trabaja en taquilla?</p>
+<p><strong>10–25 min.</strong> Docker crea cinco pequeños entornos llamados contenedores en el mismo ordenador. Dos hacen de personas que preguntan, dos guardan información y uno hace de recepción. Cada red es como un espacio al que solo pertenecen ciertos equipos.</p>
+<p><strong>25–35 min.</strong> El portal es un proxy inverso. Recibe una petición y, cuando procede, hace otra en nombre del cliente. El visitante recibe el horario sin tener que hablar directamente con la cartelera. Pedid dos voluntarios para representar al visitante y al portal. El profesor hace de cartelera.</p></section>
+<section><h2>35–50 min · 1. Dibujar antes de encender</h2>
+<p>Por parejas, dibujad tres zonas, situad los cinco nombres y unid solo las consultas necesarias. Indicad quién pregunta, a quién y por qué puerto. Rellenad «Debe» en el README. Reservad las demás columnas.</p>
+<details><summary>Mostrar el plano esperado después de dibujar</summary><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 475" width="1100" height="475" font-family="Segoe UI,Arial,sans-serif" fill="#132f45">
+<title>Cine Órbita · Plano esperado</title>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#087660"/></marker></defs>
+<rect width="1100" height="475" fill="white"/>
+<text x="30" y="39" font-size="26" font-weight="bold">Cine Órbita  /  ¿Quién puede consultar qué?</text>
+<rect x="30" y="65" width="520" height="190" rx="14" fill="#e1edff"/>
+<rect x="550" y="65" width="520" height="190" rx="14" fill="#e2f5ee"/>
+<rect x="30" y="276" width="1040" height="150" rx="14" fill="#fff1d7"/>
+<g font-size="19" font-weight="bold"><text x="54" y="98">EXTERIOR · Público</text><text x="790" y="98">DMZ · Servicios web</text><text x="54" y="308">LAN · Personal del cine</text></g>
+<g transform="translate(165 182)" text-anchor="middle"><rect x="-110" y="-43" width="220" height="86" fill="white" rx="10" stroke="#647787"/><text font-weight="bold" font-size="24" y="-4">visitante</text><text font-size="18" y="23">Cliente del cine</text></g><g transform="translate(550 182)" text-anchor="middle"><rect x="-110" y="-43" width="220" height="86" fill="white" rx="10" stroke="#647787"/><text font-weight="bold" font-size="24" y="-4">portal</text><text font-size="18" y="23">Nginx · dos redes</text></g><g transform="translate(935 182)" text-anchor="middle"><rect x="-110" y="-43" width="220" height="86" fill="white" rx="10" stroke="#647787"/><text font-weight="bold" font-size="24" y="-4">cartelera</text><text font-size="18" y="23">Película y hora</text></g><g transform="translate(165 366)" text-anchor="middle"><rect x="-110" y="-43" width="220" height="86" fill="white" rx="10" stroke="#647787"/><text font-weight="bold" font-size="24" y="-4">empleado</text><text font-size="18" y="23">Puesto de taquilla</text></g><g transform="translate(935 366)" text-anchor="middle"><rect x="-110" y="-43" width="220" height="86" fill="white" rx="10" stroke="#647787"/><text font-weight="bold" font-size="24" y="-4">caja</text><text font-size="18" y="23">Entradas vendidas</text></g>
+<path d="M276 182H436" stroke="#087660" stroke-width="3" marker-end="url(#arrow)"/><g text-anchor="middle" fill="#075f51" font-size="17"><text x="356" y="167">1 · Pide la web</text><text x="356" y="209">HTTP · TCP 80</text></g><path d="M661 182H821" stroke="#087660" stroke-width="3" marker-end="url(#arrow)"/><g text-anchor="middle" fill="#075f51" font-size="17"><text x="741" y="167">2 · Pide datos</text><text x="741" y="209">HTTP · TCP 80</text></g><path d="M276 366H821" stroke="#087660" stroke-width="3" marker-end="url(#arrow)"/><g text-anchor="middle" fill="#075f51" font-size="17"><text x="548.5" y="351">3 · Consulta las ventas</text><text x="548.5" y="393">HTTP · TCP 80</text></g>
+<text x="30" y="458" font-size="18">Las flechas indican quién inicia cada petición permitida. Las respuestas vuelven al solicitante.</text></svg>
+<p>El portal se dibuja a caballo entre exterior y DMZ porque pertenece a ambas redes. Las dos flechas de arriba forman una consulta pública. La de abajo es independiente. No hay una flecha del portal a caja. Las flechas muestran la política deseada, no todas las conexiones técnicamente posibles.</p></details></section>
+<section><h2>50–65 min · 2. Abrir el cine</h2>
+<p>Extraed el ZIP, iniciad Docker Desktop en modo Linux y abrid PowerShell en la carpeta de compose.yaml. Este fichero indica qué se crea y a qué redes se conecta cada servicio.</p>
+<pre>docker compose up -d
+docker compose ps
+docker compose exec visitante wget -S -O - http://portal/</pre>
+<p>El primer comando arranca el cine. El segundo permite comprobar que hay cinco servicios activos. El tercero significa «Ponte en el puesto del visitante, pide la portada y enséñame la respuesta». Buscad <b>SALA 3 | ORBITA | 21:00</b>.</p>
+<p>En Windows, <a href="http://127.0.0.1:18080/">abrir la portada</a> usa el puerto 18080 del equipo, que conduce al 80 del portal. Dentro del laboratorio los contenedores usan el nombre del servicio y el puerto 80. Para saber lo que ve el visitante hay que preguntar desde su contenedor.</p></section>
+<section><h2>65–90 min · 3. Hacer seis preguntas</h2>
+<p>El script repite seis consultas y guarda la salida. El segundo comando muestra lo que ha visto recepción. Si PowerShell bloquea el script, abridlo en VS Code y ejecutad su contenido en la terminal.</p>
+<pre>.\pruebas.ps1 | Tee-Object -FilePath antes.txt
+docker compose logs --tail 15 portal</pre>
+<p><strong>200</strong> significa que la petición tuvo éxito. Leed qué contenido llegó. <strong>403</strong> significa que un servidor respondió y rechazó la petición. <strong>bad address</strong> indica que el cliente no logró traducir el nombre a una dirección. Comprobad también que el servicio está activo y el nombre bien escrito.</p>
+<details><summary>Corrección docente · Abrir después de las pruebas</summary>
+<p><b>La clave es comparar las filas 2 y 4.</b> En la segunda se pregunta a recepción por la caja. En la cuarta se pregunta directamente a caja. Recepción puede negarse y, aun así, la caja puede responder por otro camino.</p>
+<table><tr><th>Origen</th><th>Petición</th><th>Antes previsto</th><th>Después previsto</th></tr>
+<tr ><td>visitante</td><td>portal/</td><td>200 · Película y hora</td><td>200 · Película y hora</td></tr><tr ><td>visitante</td><td>portal/caja</td><td>403 · Rechazada</td><td>403 · Rechazada</td></tr><tr ><td>visitante</td><td>cartelera/</td><td>Sin resolver</td><td>Sin resolver</td></tr><tr style="background:#ffe5cb"><td>visitante</td><td>caja/</td><td>200 · 47 entradas</td><td>Sin resolver</td></tr><tr ><td>empleado</td><td>caja/</td><td>200 · 47 entradas</td><td>200 · 47 entradas</td></tr><tr ><td>empleado</td><td>cartelera/</td><td>Sin resolver</td><td>Sin resolver</td></tr></table>
+<p>La consulta directa a caja no aparece en los registros del portal porque no pasa por él. En esta maqueta, compartir la red exterior permite al visitante dirigirse a caja por su nombre. Un fallo de resolución por sí solo no demuestra que haya un cortafuegos.</p></details></section>
+<section><h2>90–120 min · 4. Corregir una sola cosa</h2>
+<p>Intercambiad los papeles dentro de la pareja. Comparad las líneas <code>networks</code> de compose.yaml con vuestro dibujo. ¿Qué servicio está en una zona donde no lo necesita nadie? Guardad una copia antes de editar.</p>
+<pre>Copy-Item compose.yaml original.txt</pre>
+<details><summary>Mostrar el cambio y su explicación</summary>
+<p>En el servicio <b>caja</b>, cambiar únicamente la línea siguiente.</p>
+<pre>    networks: [lan,exterior]</pre>por<pre>    networks: [lan]</pre>
+<p>La caja deja de compartir la red del público. Sigue en la LAN con el empleado. El portal conserva sus dos redes. No hay que apagar la caja ni modificar el script.</p></details>
+<p>Guardad, comprobad la configuración y repetid exactamente las mismas pruebas.</p>
+<pre>docker compose config --quiet
+docker compose up -d
+.\pruebas.ps1 | Tee-Object -FilePath despues.txt</pre>
+<p>Comparad los dos ficheros. ¿Solo ha cambiado una fila? Mostrad que el visitante ya no obtiene las ventas, que el empleado sí y que la película sigue anunciada.</p></section>
+<section><h2>120–140 min · 5. Una nueva petición de marketing</h2>
+<p>Ahora el cine quiere mostrar la película también en <code>/horarios</code>. Probad la ruta antes de editar. El fichero portal.conf contiene las instrucciones de recepción. Queremos una excepción exacta.</p>
+<pre>docker compose exec visitante wget -S -O - http://portal/horarios</pre>
+<details><summary>Mostrar la nueva regla dentro de server</summary><pre>    location = /horarios {
+        proxy_pass http://cartelera:80/;
+    }</pre>El signo igual exige la ruta exacta. La barra final del destino pide la portada de la cartelera. Conservad las reglas anteriores.</details>
+<p>Guardad y ejecutad la primera línea. Solo si la validación es correcta, continuad.</p>
+<pre>docker compose exec portal nginx -t
+docker compose exec portal nginx -s reload
+docker compose exec visitante wget -S -O - http://portal/horarios
+docker compose exec visitante wget -S -O - http://portal/horarios/privado
+docker compose logs --tail 10 portal</pre>
+<p>Se espera 200 en la primera ruta y 403 en la segunda. Repetid las seis consultas para comprobar que la nueva función no ha cambiado los permisos anteriores.</p></section>
+<section><h2>140–160 min · 6. ¿Quién eres y qué puedes hacer?</h2>
+<p>Dejad el teclado. Dibujad cómo entra una taquillera por wifi y una supervisora desde casa. Para cada una decidid cómo comprobar su identidad, qué puede consultar y qué actividad quedará registrada. Estas son las tres partes de AAA.</p>
+<details><summary>Mostrar un ejemplo para el debate</summary><p>El punto de acceso puede consultar a RADIUS para dar acceso a la taquillera. La supervisora entra por VPN con segundo factor y solo consulta informes. Registro ficticio «21:07 · supervisora · administrar caja · denegado». Al terminar el contrato, deshabilitad la cuenta y revocad las sesiones. Comprobad el acceso nuevo y la sesión que ya estaba abierta. Todo esto se razona en papel.</p></details></section>
+<section><h2>160–175 min · 7. Ensayo individual</h2>
+<p>La cartelera se traslada a la nube. La caja se queda en el cine. ¿Cómo mantendrías pública la película y privadas las ventas? Dibuja la solución, dos permisos, una denegación y dos pruebas con sus resultados esperados.</p>
+<h2>175–180 min · Cierre</h2><p>Guardad el dibujo, la tabla, los resultados y la configuración. Completad «Antes ocurría… Cambiamos… Sabemos que funciona porque…». Después desmontad el laboratorio.</p><pre>docker compose down</pre>
+<p><strong>Pregunta final.</strong> Si hubiéramos apagado caja, ¿qué prueba habría descubierto que la solución era mala?</p></section></html>
